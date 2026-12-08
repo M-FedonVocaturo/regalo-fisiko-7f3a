@@ -223,6 +223,7 @@ input { padding: 14px; border-radius: 8px; border: 1px solid #907a9d; background
 .hint-face.front { background: linear-gradient(150deg, #4b3a63, #2a2038); color: var(--gold); }
 .hint-face.back { transform: rotateY(180deg); background: #efe6cd; color: #2a1d33; font-size: 12px; }
 .hint-face .avatar { font-size: 42px; }
+.hint-face img.avatar-img { width: 66px; height: 66px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); }
 .hint-card.right .hint-face.back { border-color: #2e8a5b; box-shadow: inset 0 0 0 2px #81c8a055; }
 .hint-card.wrong .hint-face.back { border-color: #b4485f; box-shadow: inset 0 0 0 2px #df8d8d55; }
 .hint-face .tiny { font: 700 10px system-ui, sans-serif; color: #7a3e6d; letter-spacing: 1px; text-transform: uppercase; }
@@ -265,7 +266,12 @@ input { padding: 14px; border-radius: 8px; border: 1px solid #907a9d; background
 .final-big { font: 800 clamp(28px, 6vw, 46px)/1.25 Georgia, serif; color: var(--gold); text-align: center; margin: 24px 0; }
 
 .jpazz-tip { border: 1px dashed var(--gold); border-radius: 12px; padding: 12px 16px; background: #2c233c; font: 14px/1.5 system-ui, sans-serif; display: flex; gap: 12px; align-items: center; }
-.jpazz-tip .face { font-size: 34px; }
+.jpaz-face { width: 66px; height: 66px; flex: 0 0 66px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); animation: trashSpin 2.4s ease-in-out infinite; }
+@keyframes trashSpin {
+  0% { transform: rotateY(0deg) rotate(-8deg) scale(1); filter: hue-rotate(0deg); }
+  50% { transform: rotateY(180deg) rotate(8deg) scale(1.12); filter: hue-rotate(35deg) saturate(1.4); }
+  100% { transform: rotateY(360deg) rotate(-8deg) scale(1); filter: hue-rotate(0deg); }
+}
 
 /* ---------- boss ---------- */
 .boss-stage { position: relative; border: 2px solid #8a6a2f; border-radius: 14px; overflow: hidden; background: #0b0912; margin: 16px 0; }
@@ -290,8 +296,14 @@ input { padding: 14px; border-radius: 8px; border: 1px solid #907a9d; background
 /* ---------- chest ---------- */
 .chest { font-size: 104px; text-align: center; margin: 14px 0; display: block; animation: chestIdle 1.6s ease-in-out infinite alternate; }
 @keyframes chestIdle { to { transform: translateY(-6px) rotate(-3deg); } }
-.chest.open { animation: chestOpen 1s forwards; }
-@keyframes chestOpen { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-8deg); filter: brightness(2); } 100% { transform: scale(1.5); opacity: 0; } }
+.chest.open { animation: chestOpen 3.4s forwards; }
+@keyframes chestOpen {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.25) rotate(-8deg); filter: brightness(2); }
+  50% { transform: scale(1.05) rotate(6deg); filter: brightness(1.4); }
+  75% { transform: scale(1.15) rotate(-3deg); }
+  100% { transform: scale(1.15) rotate(0); opacity: 1; filter: brightness(1.15); }
+}
 .big-love { font-size: clamp(20px, 4.5vw, 30px); line-height: 1.45; color: var(--cream); font-weight: bold; }
 
 /* ---------- wheel ---------- */
@@ -312,9 +324,43 @@ input { padding: 14px; border-radius: 8px; border: 1px solid #907a9d; background
 
 .final-image { font-size: 58px; margin: 18px 0; text-align: center; }
 .collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
-.collage img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid #a98c62; }
+.collage img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; border: 1px solid #a98c62; cursor: zoom-in; transition: transform .2s, filter .2s; }
+.collage img:hover { transform: scale(1.02); filter: brightness(1.08); }
+.names-cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; margin: 20px 0; }
+.names-cloud span { font-family: Georgia, serif; font-weight: 800; font-size: clamp(28px, 4vw, 36px); text-shadow: 0 2px 8px #000b; }
 
 footer { text-align: center; color: #8d7e9f; font: 12px system-ui, sans-serif; padding-top: 30px; }
+
+.victory-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0b0812ee; backdrop-filter: blur(6px); }
+.victory-card { text-align: center; animation: appear .3s ease; }
+.victory-imgs { display: flex; justify-content: center; gap: 12px; }
+.victory-imgs img { width: 170px; height: 170px; object-fit: cover; border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 10px 34px #000b; }
+.victory-thumb { font-size: clamp(120px, 24vw, 210px); line-height: 1; margin: 10px 0; filter: drop-shadow(0 8px 16px #000a); animation: thumbPop .8s ease; }
+@keyframes thumbPop {
+  0% { transform: scale(.2) rotate(-20deg); }
+  70% { transform: scale(1.25) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.victory-label { font: 900 clamp(28px, 7vw, 48px) system-ui, sans-serif; color: var(--gold); text-shadow: 0 4px 12px #000; }
+
+.lightbox { position: fixed; inset: 0; z-index: 60; background: #000e; display: grid; place-items: center; cursor: zoom-out; padding: 20px; }
+.lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; box-shadow: 0 10px 40px #000; }
+
+.dario-overlay { position: fixed; inset: 0; z-index: 55; background: #0b0812f5; display: grid; place-items: center; padding: 20px; cursor: zoom-out; }
+.dario-card { max-width: 680px; text-align: center; background: linear-gradient(150deg, #3b2a52, #241a33); border: 2px solid var(--gold); border-radius: 18px; padding: clamp(18px, 4vw, 30px); box-shadow: 0 20px 60px #000c; cursor: default; }
+.dario-big { width: min(100%, 280px); border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 0 40px #e8c77d88; }
+.dario-card h2 { font-size: clamp(20px, 4vw, 30px); }
+.dario-suggestion { font-size: clamp(18px, 3vw, 24px); color: var(--cream); }
+.hint-face.front img.dario-img { animation: darioShine 1.4s ease-in-out infinite alternate; }
+.hint-card.dario .hint-face.front::after { content: "✨"; position: absolute; right: 6px; top: 4px; font-size: 20px; animation: sparkle 1s infinite alternate; }
+@keyframes darioShine {
+  from { box-shadow: 0 0 8px #e8c77d; filter: brightness(1); }
+  to { box-shadow: 0 0 28px #fff3a8, 0 0 50px #e8c77d; filter: brightness(1.25); }
+}
+@keyframes sparkle {
+  from { opacity: .3; transform: scale(.7) rotate(-20deg); }
+  to { opacity: 1; transform: scale(1.2) rotate(20deg); }
+}
 
 @media (max-width: 520px) {
   .hint-cards { grid-template-columns: repeat(2, 1fr); }
@@ -323,6 +369,9 @@ footer { text-align: center; color: #8d7e9f; font: 12px system-ui, sans-serif; p
   .crossword { grid-template-columns: repeat(12, 28px); gap: 2px; }
   .cw-cell, .cw-input { width: 28px; height: 28px; }
   .cw-input { font-size: 16px; }
+  .names-cloud span { font-size: 24px; }
+  .names-cloud { gap: 6px 10px; }
+  .dario-big { width: min(100%, 200px); }
 }
 </style>
 </head>
@@ -416,10 +465,9 @@ footer { text-align: center; color: #8d7e9f; font: 12px system-ui, sans-serif; p
 
     <div class="hint-panel">
       <button class="secondary" onclick="toggleHints()">🃏 Chiedi aiuto da casa</button>
-      <p class="small">Quattro aiuti, ma attenzione: alcuni sono… creativi. Ogni domanda mescola chi dice il vero.</p>
+      <p class="small">Quattro aiuti a disposizione.</p>
       <div id="hintArea" class="hidden">
         <div class="hint-cards" id="hintCards"></div>
-        <p class="feedback" id="hintNote"></p>
       </div>
     </div>
   </div>
@@ -448,7 +496,7 @@ footer { text-align: center; color: #8d7e9f; font: 12px system-ui, sans-serif; p
       gli antichi acronimi potrà ricostruire il codice segreto.
     </p>
 
-    <div class="jpazz-tip"><span class="face">🧙</span><span><b>Jpazz:</b> Completa le definizioni, poi leggi le caselle dorate da sinistra a destra.</span></div>
+    <div class="jpazz-tip"><img class="jpaz-face" src="imgs/profPaz.webp" alt="Pazzini"><span><b>Pazzini:</b> Completa le definizioni, poi leggi le caselle dorate da sinistra a destra.</span></div>
 
     <div class="cw-scroll"><div class="crossword" id="crossword" aria-label="Cruciverba degli acronimi"></div></div>
     <p class="small">Tocca una definizione (l'acronimo), poi scrivi l'espansione per esteso nelle caselle. Le sei caselle dorate, lette da sinistra a destra, danno la parola d'ordine.</p>
@@ -460,7 +508,6 @@ footer { text-align: center; color: #8d7e9f; font: 12px system-ui, sans-serif; p
       <p><b>Qual è la parola d'ordine?</b></p>
       <input id="secret" placeholder="Inserisci la parola chiave" autocomplete="off">
       <button onclick="checkSecret()">Sblocca la porta</button>
-      <p class="small">Serve la parola giusta e almeno l'80% degli acronimi completati.</p>
     </div>
     <p class="feedback" id="secretFeedback"></p>
   </div>
@@ -571,6 +618,21 @@ footer { text-align: center; color: #8d7e9f; font: 12px system-ui, sans-serif; p
     <h2>Dottore, dottore...</h2>
     <div class="final-big">Te lo sei proprio meritato!<br>Con affetto, i tuoi amici.</div>
 
+    <div class="names-cloud">
+      <span style="color:#e8c77d;transform:rotate(-6deg)">Elena</span>
+      <span style="color:#f2a7d0;transform:rotate(4deg)">Chiara</span>
+      <span style="color:#8fd8e8;transform:rotate(-3deg)">Marina</span>
+      <span style="color:#81c8a0;transform:rotate(7deg)">Dario</span>
+      <span style="color:#e8c77d;transform:rotate(2deg)">Emanuele</span>
+      <span style="color:#f2a7d0;transform:rotate(-5deg)">Margherita</span>
+      <span style="color:#8fd8e8;transform:rotate(6deg)">Antonio</span>
+      <span style="color:#81c8a0;transform:rotate(-2deg)">Gabriel</span>
+      <span style="color:#e8c77d;transform:rotate(5deg)">Mattia</span>
+      <span style="color:#f2a7d0;transform:rotate(-7deg)">Lorenzo</span>
+      <span style="color:#8fd8e8;transform:rotate(3deg)">Tommaso</span>
+      <span style="color:#81c8a0;transform:rotate(-4deg)">Leonardo</span>
+    </div>
+
     <div class="rule"></div>
     <p class="small">Cose che potresti anche voler vedere...</p>
 
@@ -582,10 +644,32 @@ footer { text-align: center; color: #8d7e9f; font: 12px system-ui, sans-serif; p
       <figure><img src="imgs/green_place.jpg" alt="Foresta verde"></figure>
       <figure><img src="imgs/stars.jpg" alt="Via Lattea"></figure>
     </div>
+    <p class="small">Piu tardi riceverai una mail con tutti i dettagli!</p>
   </div>
 </section>
 
-<footer>La ricerca del regalo per il dr. Fisiko dei Dati · 2027</footer>
+<div id="victoryOverlay" class="victory-overlay hidden">
+  <div class="victory-card">
+    <div class="victory-imgs" id="victoryImgs"></div>
+    <div class="victory-thumb">👍</div>
+    <p class="victory-label" id="victoryLabel"></p>
+  </div>
+</div>
+
+<div id="darioOverlay" class="dario-overlay hidden" onclick="this.classList.add('hidden')">
+  <div class="dario-card" onclick="event.stopPropagation()">
+    <img class="dario-big" src="imgs/IlSalvatore.jpg" alt="Dario, il salvatore">
+    <h2>Hai invocato il tuo amico Dario salvatore di tutti gli studenti di pod che suggerisce:</h2>
+    <p class="dario-suggestion" id="darioSuggestion"></p>
+    <p class="small">Tocca per chiudere</p>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox hidden" onclick="this.classList.add('hidden')">
+  <img id="lightboxImg" alt="Foto ingrandita">
+</div>
+
+<footer>La ricerca del regalo per il dr. Fisiko dei Dati · 2026</footer>
 </main>
 
 <script src="katex/katex.min.js"></script>
@@ -679,6 +763,10 @@ const sfx = {
       tone(f * 1.25, 0.05, 'sine', 0.05, i * 0.16 + 0.07);
     }
   },
+  victory() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.28, 'square', 0.13, i * 0.1));
+    tone(1318.5, 0.5, 'sine', 0.12, 0.45);
+  },
   fanfare() {
     [392, 523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.3, 'square', 0.11, i * 0.13));
     tone(1046.5, 0.55, 'triangle', 0.16, 0.56);
@@ -755,6 +843,59 @@ function tex(el, text) {
 /* ================= QUEST I ================= */
 const questions = [
   {
+    title: "La legge di Amdahl",
+    question: "Se raddoppiamo il numero di processori, il tempo di esecuzione:",
+    answers: [
+      "Si dimezza sempre",
+      "Dipende dalla frazione di codice parallelizzabile",
+      "Rimane sempre invariato",
+      "Dipende da quanto abbiamo fatto arrabbiare Pazzini"
+    ],
+    correct: 1,
+    feedbackWrong: "Pazzini scuote la testa: non basta raddoppiare i core.",
+    feedbackRight: "Pazzini è on fire: hai scoperto la parte seriale!",
+    explanation: "È la legge di Amdahl: il guadagno è limitato dalla frazione di codice non parallelizzabile.",
+    rightHint: "La risposta è: dipende dalla frazione di codice parallelizzabile (legge di Amdahl).",
+    wrong: ["Si dimezza sempre: i core fanno magia.", "Rimane sempre invariato: tanto non cambia niente.", "Dipende solo da quanto arrabbi Pazzini."],
+    victory: { label: "Pazzini approva!", images: ["imgs/profPaz.webp"] }
+  },
+  {
+    title: "Il metodo Monte Carlo",
+    question: "Quale metodo utilizza numeri casuali per risolvere problemi numerici?",
+    answers: ["Metodo di Eulero", "Metodo di Newton-Raphson", "Metodo Monte Carlo", "Metodo «Sul mio computer funzionava»"],
+    correct: 2,
+    feedbackWrong: "Zanetti non è d'accordo: qui serve il caso.",
+    feedbackRight: "Zanetti approva: hai estratto la risposta giusta!",
+    explanation: "Il metodo Monte Carlo usa campionamento casuale per approssimare risultati numerici.",
+    rightHint: "La risposta è: metodo Monte Carlo, quello che usa numeri casuali.",
+    wrong: ["Metodo di Eulero: ma che c'entra il caso?", "Newton-Raphson: qui non c'è nessun tiro di dadi.", "«Sul mio computer funzionava»: scusa, ma no."],
+    victory: { label: "Zanetti approva!", images: ["imgs/profZ.webp"] }
+  },
+  {
+    title: "La gaussiana",
+    question: "In una distribuzione gaussiana, quale percentuale di probabilità è contenuta entro una deviazione standard dalla media?",
+    answers: ["50%", "68%", "95%", "110%, possibilmente con lode"],
+    correct: 1,
+    feedbackWrong: "Garfagnini fa la faccia da clown: la risposta è più ordinata.",
+    feedbackRight: "Garfagnini applaude: sei dentro la deviazione giusta!",
+    explanation: "La regola empirica dice ~68% entro 1σ, ~95% entro 2σ.",
+    rightHint: "La risposta è 68%: la regola 68–95–99,7 della gaussiana.",
+    wrong: ["50%: è la mediana, non la deviazione.", "95%: quella è entro due deviazioni.", "110%, possibilmente con lode: il Nobel te lo dai da solo."],
+    victory: { label: "Garfagnini approva!", images: ["imgs/profG.webp"] }
+  },
+  {
+    title: "L'entropia di Shannon",
+    question: "Se Alessio risponde sempre «Non lo so» a qualsiasi domanda, quanto vale l'entropia di Shannon delle sue risposte?",
+    answers: ["1 bit", "Infinito", "0 bit", "Dipende da quanti CFU vale l'esame"],
+    correct: 2,
+    feedbackWrong: "Allegria scuote la testa: qui non c'è incertezza.",
+    feedbackRight: "Allegria è d'accordo: zero sorprese, zero entropia!",
+    explanation: "Una risposta sempre uguale è deterministica: l'entropia di Shannon è 0 bit.",
+    rightHint: "La risposta è 0 bit: se la risposta è sempre la stessa, non c'è incertezza.",
+    wrong: ["1 bit: servirebbe una scelta binaria, non una costante.", "Infinito: drammatico, ma sbagliato.", "Dipende dai CFU: l'entropia non guarda il credito formativo."],
+    victory: { label: "Allegria approva!", images: ["imgs/profA.webp"] }
+  },
+  {
     title: "L'integrale perduto",
     question: "Quanto vale $ \\int_{-\\infty}^{+\\infty} e^{-x^2}\\,dx $ ?",
     answers: ["$ \\pi $", "$ \\sqrt{\\pi} $", "$ 0 $", "$ 2\\sqrt{\\pi} $"],
@@ -800,7 +941,7 @@ const questions = [
   }
 ];
 
-let qIndex = 0, qDone = false, hintState = [], hintsOpen = false, hintNoteGiven = false, hintedRevealed = false;
+let qIndex = 0, qDone = false, hintState = [], hintsOpen = false, hintedRevealed = false, darioIndex = -1;
 
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
@@ -812,43 +953,45 @@ function shuffle(arr) {
 
 function prepareHints() {
   const q = questions[qIndex];
-  const n = Math.random() < 0.5 ? 1 : 2;
-  const reliable = new Set();
-  while (reliable.size < n) reliable.add(Math.floor(Math.random() * 4));
+  darioIndex = Math.floor(Math.random() * 4);
   hintState = [0, 1, 2, 3].map(i => ({
-    reliable: reliable.has(i),
-    text: reliable.has(i) ? q.rightHint : q.wrong[Math.floor(Math.random() * q.wrong.length)],
+    reliable: i === darioIndex,
+    text: i === darioIndex ? q.rightHint : q.wrong[Math.floor(Math.random() * q.wrong.length)],
     flipped: false
   }));
-  hintNoteGiven = false;
   renderHints();
 }
 
 function renderHints() {
   const box = $('hintCards');
   box.innerHTML = '';
-  const icons = ['🧙', '😄', '🧐', '🤖'];
+  const icons = ['🤔', '😄', '🧐', '🤖'];
   hintState.forEach((h, i) => {
+    const avatar = i === darioIndex
+      ? '<img class="avatar-img dario-img" src="imgs/IlSalvatore.jpg" alt="Dario">'
+      : `<span class="avatar">${icons[i]}</span>`;
     const card = document.createElement('button');
-    card.className = 'hint-card' + (h.flipped ? ' flipped' : '');
-    card.onclick = () => flipHint(i);
+    card.className = 'hint-card' + (h.flipped ? ' flipped' : '') + (i === darioIndex ? ' dario' : '');
+    card.onclick = () => i === darioIndex ? invokeDario() : flipHint(i);
     card.innerHTML = `<div class="hint-card-inner">
-      <div class="hint-face front"><span class="avatar">${icons[i]}</span></div>
-      <div class="hint-face back"><span class="tiny">Consiglio</span><span class="avatar">${icons[i]}</span><span class="hint-text"></span>${hintedRevealed ? `<span>${h.reliable ? '✅' : '❌'}</span>` : ''}</div>
+      <div class="hint-face front">${avatar}</div>
+      <div class="hint-face back"><span class="tiny">Consiglio</span>${avatar}<span class="hint-text"></span>${hintedRevealed ? `<span>${h.reliable ? '✅' : '❌'}</span>` : ''}</div>
     </div>`;
     tex(card.querySelector('.hint-text'), h.text);
     box.appendChild(card);
   });
 }
 
+function invokeDario() {
+  tex($('darioSuggestion'), questions[qIndex].rightHint);
+  $('darioOverlay').classList.remove('hidden');
+  sfx.victory();
+}
+
 function flipHint(i) {
   hintState[i].flipped = true;
   sfx.tick();
   renderHints();
-  if (!hintNoteGiven) {
-    $('hintNote').textContent = 'Ogni domanda mescola gli aiuti: chi oggi dice il vero domani può sbagliare!';
-    hintNoteGiven = true;
-  }
 }
 
 function toggleHints() {
@@ -863,7 +1006,6 @@ function showQuestion() {
   $('q1Title').textContent = q.title;
   tex($('q1Question'), q.question);
   $('q1Feedback').innerHTML = '';
-  $('hintNote').textContent = '';
   qDone = false;
   hintedRevealed = false;
   prepareHints();
@@ -877,6 +1019,21 @@ function showQuestion() {
     b.onclick = () => answerQuestion(i, b);
     answers.appendChild(b);
   });
+}
+
+function showVictory(info) {
+  const imgs = $('victoryImgs');
+  imgs.innerHTML = '';
+  info.images.forEach(src => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = info.label;
+    imgs.appendChild(img);
+  });
+  $('victoryLabel').textContent = info.label;
+  $('victoryOverlay').classList.remove('hidden');
+  sfx.victory();
+  setTimeout(() => $('victoryOverlay').classList.add('hidden'), 3600);
 }
 
 function answerQuestion(i, button) {
@@ -894,6 +1051,7 @@ function answerQuestion(i, button) {
   sfx.chime();
   hintedRevealed = true;
   renderHints();
+  if (q.victory) showVictory(q.victory);
 
   setTimeout(() => {
     qIndex++;
@@ -908,7 +1066,7 @@ function answerQuestion(i, button) {
     } else {
       showQuestion();
     }
-  }, 1500);
+  }, q.victory ? 3900 : 1500);
 }
 
 /* ================= QUEST II: CRUCIVERBA ================= */
@@ -1097,15 +1255,9 @@ function revealSecret() {
 
 function checkSecret() {
   const value = norm($('secret').value);
-  const needed = Math.ceil(cwEntries.length * 0.8);
 
   if (value !== 'FEROCE') {
     $('secretFeedback').textContent = 'Codice errato. Gli spiriti ti invitano a riprovare.';
-    sfx.buzz();
-    return;
-  }
-  if (solvedEntries.size < needed) {
-    $('secretFeedback').textContent = `La parola è giusta, ma completa almeno l'80% degli acronimi (${solvedEntries.size}/${needed}).`;
     sfx.buzz();
     return;
   }
@@ -1264,6 +1416,15 @@ function setupScratch() {
     canvas.onpointercancel = () => drawing = false;
   }
 }
+
+/* ================= FOTO FINALE ================= */
+function openLightbox(src) {
+  $('lightboxImg').src = src;
+  $('lightbox').classList.remove('hidden');
+}
+document.querySelectorAll('.collage img').forEach(img => {
+  img.addEventListener('click', () => openLightbox(img.src));
+});
 
 /* ================= INIT ================= */
 buildCrossword();
