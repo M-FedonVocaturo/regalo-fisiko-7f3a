@@ -335,6 +335,7 @@ footer { text-align: center; color: #8d7e9f; font: 12px system-ui, sans-serif; p
 .victory-card { text-align: center; animation: appear .3s ease; }
 .victory-imgs { display: flex; justify-content: center; gap: 12px; }
 .victory-imgs img { width: 170px; height: 170px; object-fit: cover; border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 10px 34px #000b; }
+.victory-imgs img.rect { width: 240px; height: 180px; border-radius: 14px; object-position: center 30%; }
 .victory-thumb { font-size: clamp(120px, 24vw, 210px); line-height: 1; margin: 10px 0; filter: drop-shadow(0 8px 16px #000a); animation: thumbPop .8s ease; }
 @keyframes thumbPop {
   0% { transform: scale(.2) rotate(-20deg); }
@@ -869,7 +870,7 @@ const questions = [
     explanation: "Il metodo Monte Carlo usa campionamento casuale per approssimare risultati numerici.",
     rightHint: "La risposta è: metodo Monte Carlo, quello che usa numeri casuali.",
     wrong: ["Metodo di Eulero: ma che c'entra il caso?", "Newton-Raphson: qui non c'è nessun tiro di dadi.", "«Sul mio computer funzionava»: scusa, ma no."],
-    victory: { label: "Zanetti approva!", images: ["imgs/profZ.webp"] }
+    victory: { label: "Zanetti approva!", images: ["imgs/profZ.webp"], rect: true }
   },
   {
     title: "La gaussiana",
@@ -901,10 +902,11 @@ const questions = [
     answers: ["$ \\pi $", "$ \\sqrt{\\pi} $", "$ 0 $", "$ 2\\sqrt{\\pi} $"],
     correct: 1,
     feedbackWrong: "Il mago scuote la testa: la gaussiana non è così generosa.",
-    feedbackRight: "Il Tempio trema: hai domato la gaussiana!",
+    feedbackRight: "Marastoni approva: hai domato la gaussiana!",
     explanation: "Quadrando l'integrale e passando a coordinate polari si ottiene $\\pi$, quindi il risultato è $\\sqrt{\\pi}$.",
     rightHint: "La risposta è $ \\sqrt{\\pi} $: quadra l'integrale e passa in coordinate polari.",
-    wrong: ["È $ \\pi $, è sempre $ \\pi $. Fidati ciecamente.", "È $ 0 $: la gaussiana è dispari, no?", "È $ 2\\sqrt{\\pi} $: raddoppia sempre, per sicurezza."]
+    wrong: ["È $ \\pi $, è sempre $ \\pi $. Fidati ciecamente.", "È $ 0 $: la gaussiana è dispari, no?", "È $ 2\\sqrt{\\pi} $: raddoppia sempre, per sicurezza."],
+    victory: { label: "Marastoni approva!", images: ["imgs/ProfMara.webp"], rect: true }
   },
   {
     title: "L'equazione di Schrödinger",
@@ -912,10 +914,11 @@ const questions = [
     answers: ["$ i\\hbar\\frac{\\partial \\psi}{\\partial t} = \\hat{H}\\psi $", "$ \\hat{H}\\psi = E\\psi $", "$ \\frac{\\partial^2 \\psi}{\\partial t^2} = c^2\\nabla^2\\psi $", "$ \\frac{\\partial \\psi}{\\partial t} = D\\nabla^2\\psi $"],
     correct: 0,
     feedbackWrong: "Il mago sospira: hai confuso il tempo con l'energia.",
-    feedbackRight: "L'Hamiltoniana sorride: evoluzione corretta!",
+    feedbackRight: "Zwirner approva: evoluzione corretta!",
     explanation: "La forma dipendente dal tempo è $ i\\hbar\\frac{\\partial |\\psi\\rangle}{\\partial t} = \\hat{H}|\\psi\\rangle $; $ \\hat{H}\\psi = E\\psi $ è quella stazionaria.",
     rightHint: "La risposta è $ i\\hbar\\frac{\\partial \\psi}{\\partial t} = \\hat{H}\\psi $.",
-    wrong: ["$ \\hat{H}\\psi = E\\psi $, quella con l'energia: è sempre quella giusta.", "$ \\frac{\\partial^2 \\psi}{\\partial t^2} = c^2\\nabla^2\\psi $: è un'onda.", "$ \\frac{\\partial \\psi}{\\partial t} = D\\nabla^2\\psi $: il tempo è come il calore."]
+    wrong: ["$ \\hat{H}\\psi = E\\psi $, quella con l'energia: è sempre quella giusta.", "$ \\frac{\\partial^2 \\psi}{\\partial t^2} = c^2\\nabla^2\\psi $: è un'onda.", "$ \\frac{\\partial \\psi}{\\partial t} = D\\nabla^2\\psi $: il tempo è come il calore."],
+    victory: { label: "Zwirner approva!", images: ["imgs/ProfZwir.webp"] }
   },
   {
     title: "L'equazione della diffusione",
@@ -923,10 +926,11 @@ const questions = [
     answers: ["$ \\frac{\\partial u}{\\partial t} = D\\nabla^2 u $", "$ \\frac{\\partial^2 u}{\\partial t^2} = D\\nabla^2 u $", "$ \\nabla\\cdot(D\\nabla u) = 0 $", "$ \\frac{\\partial u}{\\partial t} = D\\nabla u $"],
     correct: 0,
     feedbackWrong: "Il mago fa 'shhh': il tempo qui è alla deriva prima, non seconda.",
-    feedbackRight: "Il calore si diffonde, e tu hai ragione!",
+    feedbackRight: "Baldovin approva: il calore si diffonde e tu hai ragione!",
     explanation: "$ \\frac{\\partial u}{\\partial t} = D\\nabla^2 u $: derivata prima nel tempo e laplaciano nello spazio.",
     rightHint: "La risposta è $ \\frac{\\partial u}{\\partial t} = D\\nabla^2 u $: prima derivata nel tempo.",
-    wrong: ["$ \\frac{\\partial^2 u}{\\partial t^2} = D\\nabla^2 u $: scambia una derivata.", "$ \\nabla\\cdot(D\\nabla u) = 0 $: se è zero non si muove niente.", "$ \\frac{\\partial u}{\\partial t} = D\\nabla u $: il laplaciano è un lusso."]
+    wrong: ["$ \\frac{\\partial^2 u}{\\partial t^2} = D\\nabla^2 u $: scambia una derivata.", "$ \\nabla\\cdot(D\\nabla u) = 0 $: se è zero non si muove niente.", "$ \\frac{\\partial u}{\\partial t} = D\\nabla u $: il laplaciano è un lusso."],
+    victory: { label: "Baldovin approva!", images: ["imgs/profbald.jpeg"], rect: true }
   },
   {
     title: "Il segreto della percolazione",
@@ -934,10 +938,11 @@ const questions = [
     answers: ["$ 0.5 $ esatto", "$ \\approx 0.5927 $", "$ 0.75 $", "$ 0.31 $"],
     correct: 1,
     feedbackWrong: "Il mago ride: la percolazione non è mai così arrotondata.",
-    feedbackRight: "Il cluster infinito ti accoglie: soglia centrata!",
+    feedbackRight: "Triossi approva: soglia centrata!",
     explanation: "Per la percolazione di siti su reticolo quadrato $ p_c \\approx 0.5927 $; $ 0.5 $ è la soglia dei legami.",
     rightHint: "La risposta è $ p_c \\approx 0.5927 $: percolazione di siti, non di legami.",
-    wrong: ["$ 0.5 $ esatto, per simmetria. Certo.", "$ 0.75 $: la percolazione arriva sempre tardi.", "$ 0.31 $: l'ho letto su un francobollo."]
+    wrong: ["$ 0.5 $ esatto, per simmetria. Certo.", "$ 0.75 $: la percolazione arriva sempre tardi.", "$ 0.31 $: l'ho letto su un francobollo."],
+    victory: { label: "Triossi approva!", images: ["imgs/Protrios.webp"] }
   }
 ];
 
@@ -1028,6 +1033,7 @@ function showVictory(info) {
     const img = document.createElement('img');
     img.src = src;
     img.alt = info.label;
+    if (info.rect) img.classList.add('rect');
     imgs.appendChild(img);
   });
   $('victoryLabel').textContent = info.label;
